@@ -17,7 +17,7 @@ var kb = { field: null, value: "", secret: false };
 function load(key, def) { try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
 function save(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }
 function cfg() { return load(CFG_KEY, { type: "xtream", host: "", user: "", pass: "", m3u: "" }); }
-var BG = "https://thainanmontecio.github.io/msx/bg3.jpg";
+var BG = "https://thainanmontecio.github.io/msx/bg4.jpg";
 function underlay() { return { items: [{ type: "space", layout: "0,0,12,6", image: BG, imageFiller: "cover", imageScreenFiller: "cover", imageOverlay: 0, color: "transparent" }] }; }
 function favs() { return load(FAV_KEY, []); }
 function isFav(url) { var f = favs(); for (var i = 0; i < f.length; i++) if (f[i].url === url) return true; return false; }
@@ -180,8 +180,8 @@ function home() {
   ];
   var items = [];
   for (var i = 0; i < cards.length; i++) {
-    items.push({ type: "default", layout: (i % 3) * 4 + "," + (1 + Math.floor(i / 3) * 2) + ",4,2",
-      color: "msx-glass", icon: cards[i][0], iconSize: "medium",
+    items.push({ type: "default", layout: (i % 3) * 4 + "," + (2 + Math.floor(i / 3) * 2) + ",4,2",
+      color: ["msx-blue","msx-orange","msx-yellow","msx-glass","msx-glass","msx-glass"][i], icon: cards[i][0], iconSize: "medium",
       label: "{col:msx-white}" + cards[i][1],
       action: "content:request:interaction:" + cards[i][2] + "@" + PLUGIN_URL });
   }
