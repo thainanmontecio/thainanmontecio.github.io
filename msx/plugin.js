@@ -17,7 +17,7 @@ var kb = { field: null, value: "", secret: false };
 function load(key, def) { try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
 function save(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }
 function cfg() { return load(CFG_KEY, { type: "xtream", host: "", user: "", pass: "", m3u: "" }); }
-var BG = "https://thainanmontecio.github.io/msx/bg5.jpg";
+var BG = "https://thainanmontecio.github.io/msx/bg6.jpg";
 function underlay() { return { items: [{ type: "space", layout: "0,0,12,6", image: BG, imageFiller: "cover", imageScreenFiller: "cover", imageOverlay: 0, color: "transparent" }] }; }
 function favs() { return load(FAV_KEY, []); }
 function isFav(url) { var f = favs(); for (var i = 0; i < f.length; i++) if (f[i].url === url) return true; return false; }
@@ -123,7 +123,7 @@ function filterKind(all, kind) {
 /* ---------- Telas MSX (preto/branco/cinza) ---------- */
 function msg(headline, text, icon) {
   return { cache: false, transparent: 1, background: BG, underlay: underlay(), type: "pages", headline: headline, pages: [{ items: [
-    { type: "default", layout: "2,1,8,4", color: "msx-glass", icon: icon || "info", iconSize: "medium",
+    { type: "default", layout: "2,1,8,4", color: "msx-gray", icon: icon || "info", iconSize: "medium",
       label: "{col:msx-white}" + headline, titleFooter: "{col:msx-white-soft}" + text, action: "back" }
   ] }] };
 }
@@ -136,7 +136,7 @@ function itemTile(it) {
     ? "content:request:interaction:episodes:" + it.seriesId + "@" + PLUGIN_URL
     : "video:" + it.url;
   return {
-    type: "default", layout: "0,0,3,2", color: "msx-glass",
+    type: "default", layout: "0,0,3,2", color: "msx-gray",
     image: it.image || undefined, icon: it.image ? undefined : "play-circle-outline", iconSize: "medium",
     label: "{col:msx-white}" + it.name,
     titleFooter: "{col:msx-white-soft}" + (it.category || "") + (fav ? "  {ico:msx-white:favorite}" : ""),
@@ -150,7 +150,7 @@ function grid(headline, items) {
   if (!items.length) return msg(headline, "Nada encontrado aqui.", "search-off");
   var tiles = [], max = 600;
   for (var i = 0; i < items.length && i < max; i++) tiles.push(itemTile(items[i]));
-  return { cache: false, transparent: 1, background: BG, underlay: underlay(), type: "pages", headline: headline, template: { type: "default", layout: "0,0,3,2", color: "msx-glass" }, items: tiles };
+  return { cache: false, transparent: 1, background: BG, underlay: underlay(), type: "pages", headline: headline, template: { type: "default", layout: "0,0,3,2", color: "msx-gray" }, items: tiles };
 }
 function categories(kind, items) {
   var seen = {}, cats = [];
@@ -161,15 +161,15 @@ function categories(kind, items) {
   }
   cats.sort();
   var tiles = [{ type: "default", layout: "0,0,3,2", color: "msx-white", icon: "apps", iconSize: "medium",
-    label: "{col:msx-black}Todos", titleFooter: "{col:msx-glass}" + items.length + " itens",
+    label: "{col:msx-black}Todos", titleFooter: "{col:msx-gray}" + items.length + " itens",
     action: "content:request:interaction:list:" + kind + ":*@ " .replace(" ", "") + PLUGIN_URL }];
   for (var j = 0; j < cats.length && j < 300; j++) {
-    tiles.push({ type: "default", layout: "0,0,3,2", color: "msx-glass", icon: "folder", iconSize: "medium",
+    tiles.push({ type: "default", layout: "0,0,3,2", color: "msx-gray", icon: "folder", iconSize: "medium",
       label: "{col:msx-white}" + cats[j], titleFooter: "{col:msx-white-soft}" + seen[cats[j]] + " itens",
       action: "content:request:interaction:list:" + kind + ":" + encodeURIComponent(cats[j]) + "@" + PLUGIN_URL });
   }
   var titles = { live: "TV ao vivo", vod: "Filmes", series: "Séries" };
-  return { cache: false, transparent: 1, background: BG, underlay: underlay(), type: "pages", headline: titles[kind], template: { type: "default", layout: "0,0,3,2", color: "msx-glass" }, items: tiles };
+  return { cache: false, transparent: 1, background: BG, underlay: underlay(), type: "pages", headline: titles[kind], template: { type: "default", layout: "0,0,3,2", color: "msx-gray" }, items: tiles };
 }
 function home() {
   var c = cfg();
@@ -181,9 +181,8 @@ function home() {
   var items = [];
   for (var i = 0; i < cards.length; i++) {
     items.push({ type: "default", layout: (i % 3) * 4 + "," + (2 + Math.floor(i / 3) * 2) + ",4,2",
-      color: ["msx-blue","msx-red","msx-yellow","msx-glass","msx-glass","msx-glass"][i], icon: cards[i][0], iconSize: "medium",
-      label: "{col:msx-white}" + cards[i][1],
-      extensionLabel: "{col:msx-white-soft}" + ["Canais, esportes, notícias e muito mais","Os maiores sucessos em 4K","Temporadas completas e lançamentos","Seus canais e filmes salvos","Encontre filmes, séries e canais","Conta, aparência e reprodução"][i],
+      color: "transparent", image: "https://thainanmontecio.github.io/msx/tile-" + ["tv","filmes","series","fav","busca","config"][i] + ".jpg", imageFiller: "cover",
+      label: "",
       action: "content:request:interaction:" + cards[i][2] + "@" + PLUGIN_URL });
   }
   return { cache: false, transparent: 1, background: BG, underlay: underlay(), type: "pages", extension: configured(c) ? "Lista configurada" : "Sem lista — vá em Configurações",
@@ -201,7 +200,7 @@ function settings() {
   for (var i = 0; i < FIELDS.length; i++) {
     var key = FIELDS[i][0], val = c[key] || "";
     if (key === "pass" && val) val = "••••••••";
-    items.push({ type: "control", layout: "0," + i + ",12,1", color: "msx-glass", icon: "edit",
+    items.push({ type: "control", layout: "0," + i + ",12,1", color: "msx-gray", icon: "edit",
       label: "{col:msx-white}" + FIELDS[i][1], extensionLabel: "{col:msx-white-soft}" + (val || "toque para digitar"),
       action: key === "type" ? "content:request:interaction:type@" + PLUGIN_URL : "content:request:interaction:kb:" + key + "@" + PLUGIN_URL });
   }
@@ -213,10 +212,10 @@ function settings() {
 function keyboard() {
   var items = [];
   var shown = kb.secret ? kb.value.replace(/./g, "\u2022") : kb.value;
-  items.push({ type: "space", layout: "0,1,9,1", color: "msx-glass",
+  items.push({ type: "space", layout: "0,1,9,1", color: "msx-gray",
     headline: "{col:msx-white}" + (shown || "Digite aqui...") });
   function key(ch, x, y, w, label) {
-    items.push({ type: "button", layout: x + "," + y + "," + (w || 1) + ",1", color: "msx-glass",
+    items.push({ type: "button", layout: x + "," + y + "," + (w || 1) + ",1", color: "msx-gray",
       label: label || ch, action: "interaction:commit", data: { action: "kb:char:" + ch } });
   }
   function row(str, y) { for (var i = 0; i < str.length && i < 9; i++) key(str.charAt(i), i, y); }
@@ -224,19 +223,19 @@ function keyboard() {
   row("qwertyuio", 3);
   row("asdfghjkl", 4);
   row("zxcvbnm", 5); key(".", 7, 5); key(":", 8, 5);
-  items.push({ type: "button", layout: "9,2,3,1", color: "msx-glass", label: "Apagar",
+  items.push({ type: "button", layout: "9,2,3,1", color: "msx-gray", label: "Apagar",
     action: "interaction:commit", data: { action: "kb:back" } });
-  items.push({ type: "button", layout: "9,3,3,1", color: "msx-glass", label: "Eliminar Tudo",
+  items.push({ type: "button", layout: "9,3,3,1", color: "msx-gray", label: "Eliminar Tudo",
     action: "interaction:commit", data: { action: "kb:clear" } });
   items.push({ type: "button", layout: "9,4,3,1", color: "msx-white", label: "{col:msx-black}Concluído",
     action: "interaction:commit", data: { action: "kb:done" } });
-  items.push({ type: "button", layout: "9,5,3,1", color: "msx-glass", label: "Cancelar",
+  items.push({ type: "button", layout: "9,5,3,1", color: "msx-gray", label: "Cancelar",
     action: "content:request:interaction:settings@" + PLUGIN_URL });
   key("p", 9, 1); key("-", 10, 1); key("/", 11, 1);
   key("@", 10, 0); key("_", 11, 0);
-  items.push({ type: "button", layout: "9,0,1,1", color: upper ? "msx-white" : "msx-glass",
+  items.push({ type: "button", layout: "9,0,1,1", color: upper ? "msx-white" : "msx-gray",
     label: (upper ? "{col:msx-black}" : "") + "ABC", action: "interaction:commit", data: { action: "kb:case" } });
-  items.push({ type: "button", layout: "0,0,3,1", color: "msx-glass", label: "espaço",
+  items.push({ type: "button", layout: "0,0,3,1", color: "msx-gray", label: "espaço",
     action: "interaction:commit", data: { action: "kb:char: " } });
   key("www.", 3, 0, 3, "www."); key(".com", 6, 0, 3, ".com");
   return { cache: false, transparent: 1, background: BG, underlay: underlay(), type: "pages",
@@ -273,8 +272,8 @@ function Handler() {
     if (dataId === "settings") return callback(settings());
     if (dataId === "type") return callback({ cache: false, transparent: 1, background: BG, underlay: underlay(), type: "pages", headline: "Tipo de lista",
       pages: [{ items: [
-        { type: "button", layout: "2,2,4,2", color: c.type !== "m3u" ? "msx-white" : "msx-glass", label: (c.type !== "m3u" ? "{col:msx-black}" : "{col:msx-white}") + "XTREAM", action: "content:request:interaction:settype:xtream@" + PLUGIN_URL },
-        { type: "button", layout: "6,2,4,2", color: c.type === "m3u" ? "msx-white" : "msx-glass", label: (c.type === "m3u" ? "{col:msx-black}" : "{col:msx-white}") + "M3U", action: "content:request:interaction:settype:m3u@" + PLUGIN_URL }
+        { type: "button", layout: "2,2,4,2", color: c.type !== "m3u" ? "msx-white" : "msx-gray", label: (c.type !== "m3u" ? "{col:msx-black}" : "{col:msx-white}") + "XTREAM", action: "content:request:interaction:settype:xtream@" + PLUGIN_URL },
+        { type: "button", layout: "6,2,4,2", color: c.type === "m3u" ? "msx-white" : "msx-gray", label: (c.type === "m3u" ? "{col:msx-black}" : "{col:msx-white}") + "M3U", action: "content:request:interaction:settype:m3u@" + PLUGIN_URL }
       ] }] });
     if (dataId === "favorites") return callback(grid("Favoritos", favs()));
     if (dataId === "search") { kb = { field: "__search", value: "", secret: false }; return callback(keyboard()); }
