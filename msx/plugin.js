@@ -228,9 +228,11 @@ function keyboard() {
   var sym = "?=&#%+";
   for (var i = 0; i < sym.length; i++) key(sym.charAt(i), i, 4);
   key("http://", 6, 4, 3, "http://"); key(".com", 9, 4, 3, ".com");
+  items.push({ type: "button", layout: "0,5,2,1", color: "msx-black-soft", label: "Voltar",
+    action: "content:request:interaction:settings@" + PLUGIN_URL });
   items.push({ type: "button", layout: "2,5,8,1", color: "msx-black-soft", label: "espaço",
     action: "interaction:commit", data: { action: "kb:char: " } });
-  items.push({ type: "button", layout: "10,5,2,1", color: "msx-white", label: "{col:msx-black}Concluir",
+  items.push({ type: "button", layout: "10,5,2,1", color: "msx-white", label: "{col:msx-black}Salvar",
     action: "interaction:commit", data: { action: "kb:done" } });
   return { cache: false, type: "pages", headline: "Digitar: " + (shown || ""), pages: [{ items: items }] };
 }
