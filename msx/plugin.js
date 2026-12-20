@@ -183,6 +183,7 @@ function home() {
     items.push({ type: "default", layout: (i % 3) * 4 + "," + (2 + Math.floor(i / 3) * 2) + ",4,2",
       color: ["msx-blue","msx-red","msx-yellow","msx-glass","msx-glass","msx-glass"][i], icon: cards[i][0], iconSize: "medium",
       label: "{col:msx-white}" + cards[i][1],
+      extensionLabel: "{col:msx-white-soft}" + ["Canais, esportes, notícias e muito mais","Os maiores sucessos em 4K","Temporadas completas e lançamentos","Seus canais e filmes salvos","Encontre filmes, séries e canais","Conta, aparência e reprodução"][i],
       action: "content:request:interaction:" + cards[i][2] + "@" + PLUGIN_URL });
   }
   return { cache: false, transparent: 1, background: BG, underlay: underlay(), type: "pages", extension: configured(c) ? "Lista configurada" : "Sem lista — vá em Configurações",
