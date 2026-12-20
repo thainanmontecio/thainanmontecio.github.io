@@ -278,7 +278,7 @@ function Handler() {
     if (dataId === "favorites") return callback(grid("Favoritos", favs()));
     if (dataId === "search") { kb = { field: "__search", value: "", secret: false }; return callback(keyboard()); }
     if (parts[0] === "kb") {
-      kb.field = parts[1]; kb.value = c[kb.field] || ""; kb.secret = kb.field === "pass";
+      if (kb.field !== parts[1]) { kb.field = parts[1]; kb.value = c[kb.field] || ""; } kb.secret = kb.field === "pass";
       return callback(keyboard());
     }
     if (dataId === "test") {
