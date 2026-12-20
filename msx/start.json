@@ -1,1 +1,1 @@
-{"launcher": {"color": "msx-black-soft", "icon": "play-circle-outline"}, "name": "TSM Player", "parameter": "content:request:interaction:home@https://thainanmontecio.github.io/msx/plugin.html?v=10", "version": "2.0.0", "welcome": "none"}
+{"launcher": {"color": "msx-black-soft", "icon": "play-circle-outline"}, "name": "TSM Player", "parameter": "content:request:interaction:home@https://thainanmontecio.github.io/msx/plugin.html?v=11", "version": "2.1.0", "welcome": "none"}

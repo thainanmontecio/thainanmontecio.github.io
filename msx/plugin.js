@@ -268,11 +268,12 @@ function Handler() {
   this.handleRequest = function (dataId, data, callback) {
     var c = cfg(), parts = dataId.split(":");
     if (dataId === "home") return callback(home());
+    if (dataId.indexOf("settype:") === 0) { var ct = cfg(); ct.type = dataId.substr(8); save(CFG_KEY, ct); return callback(settings()); }
     if (dataId === "settings") return callback(settings());
     if (dataId === "type") return callback({ cache: false, transparent: 1, background: BG, underlay: underlay(), type: "pages", headline: "Tipo de lista",
       pages: [{ items: [
-        { type: "button", layout: "2,2,4,2", color: c.type !== "m3u" ? "msx-white" : "msx-glass", label: (c.type !== "m3u" ? "{col:msx-black}" : "{col:msx-white}") + "XTREAM", action: "interaction:commit", data: { action: "cfg:settype:xtream" } },
-        { type: "button", layout: "6,2,4,2", color: c.type === "m3u" ? "msx-white" : "msx-glass", label: (c.type === "m3u" ? "{col:msx-black}" : "{col:msx-white}") + "M3U", action: "interaction:commit", data: { action: "cfg:settype:m3u" } }
+        { type: "button", layout: "2,2,4,2", color: c.type !== "m3u" ? "msx-white" : "msx-glass", label: (c.type !== "m3u" ? "{col:msx-black}" : "{col:msx-white}") + "XTREAM", action: "content:request:interaction:settype:xtream@" + PLUGIN_URL },
+        { type: "button", layout: "6,2,4,2", color: c.type === "m3u" ? "msx-white" : "msx-glass", label: (c.type === "m3u" ? "{col:msx-black}" : "{col:msx-white}") + "M3U", action: "content:request:interaction:settype:m3u@" + PLUGIN_URL }
       ] }] });
     if (dataId === "favorites") return callback(grid("Favoritos", favs()));
     if (dataId === "search") { kb = { field: "__search", value: "", secret: false }; return callback(keyboard()); }
