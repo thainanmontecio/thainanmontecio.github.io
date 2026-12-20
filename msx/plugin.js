@@ -219,23 +219,27 @@ function keyboard() {
   }
   function row(str, y, off) { for (var i = 0; i < str.length; i++) key(str.charAt(i), off + i, y); }
   row("1234567890", 0, 0);
-  items.push({ type: "button", layout: "10,0,2,1", color: "msx-white", label: "{col:msx-black}Apagar",
-    action: "interaction:commit", data: { action: "kb:back" } });
-  row("qwertyuiop", 1, 0); key(".", 10, 1); key(",", 11, 1);
-  row("asdfghjkl", 2, 1); key(":", 10, 2); key("/", 11, 2);
-  items.push({ type: "button", layout: "0,3,2,1", color: upper ? "msx-white" : "msx-glass",
-    label: (upper ? "{col:msx-black}" : "") + "ABC/abc", action: "interaction:commit", data: { action: "kb:case" } });
-  row("zxcvbnm", 3, 2); key("-", 9, 3); key("_", 10, 3); key("@", 11, 3);
-  var sym = "?=&#%+";
+  row("qwertyuiop", 1, 0);
+  row("asdfghjkl", 2, 0); key("-", 9, 2);
+  row("zxcvbnm", 3, 0); key(",", 7, 3); key(".", 8, 3); key("?", 9, 3);
+  var sym = ":@_#&=+";
   for (var i = 0; i < sym.length; i++) key(sym.charAt(i), i, 4);
-  key("http://", 6, 4, 3, "http://"); key(".com", 9, 4, 3, ".com");
-  items.push({ type: "button", layout: "0,5,2,1", color: "msx-glass", label: "Voltar",
-    action: "content:request:interaction:settings@" + PLUGIN_URL });
-  items.push({ type: "button", layout: "2,5,8,1", color: "msx-glass", label: "espaço",
+  key("http://", 7, 4, 3, "http://");
+  items.push({ type: "button", layout: "0,5,2,1", color: upper ? "msx-white" : "msx-glass",
+    label: (upper ? "{col:msx-black}" : "") + "ABC/abc", action: "interaction:commit", data: { action: "kb:case" } });
+  items.push({ type: "button", layout: "2,5,4,1", color: "msx-glass", label: "espaço",
     action: "interaction:commit", data: { action: "kb:char: " } });
-  items.push({ type: "button", layout: "10,5,2,1", color: "msx-white", label: "{col:msx-black}Salvar",
+  key("www.", 6, 5, 2, "www."); key(".com", 8, 5, 2, ".com");
+  items.push({ type: "button", layout: "10,0,2,1", color: "msx-glass", label: "Apagar",
+    action: "interaction:commit", data: { action: "kb:back" } });
+  items.push({ type: "button", layout: "10,1,2,1", color: "msx-glass", label: "Eliminar Tudo",
+    action: "interaction:commit", data: { action: "kb:clear" } });
+  items.push({ type: "button", layout: "10,3,2,2", color: "msx-white", label: "{col:msx-black}Concluído",
     action: "interaction:commit", data: { action: "kb:done" } });
-  return { cache: false, transparent: 1, background: BG, underlay: underlay(), type: "pages", headline: "Digitar: " + (shown || ""), pages: [{ items: items }] };
+  items.push({ type: "button", layout: "10,5,2,1", color: "msx-glass", label: "Cancelar",
+    action: "content:request:interaction:settings@" + PLUGIN_URL });
+  return { cache: false, transparent: 1, background: BG, underlay: underlay(), type: "pages",
+    headline: "Digitar: " + (shown || ""), pages: [{ items: items }] };
 }
 var upper = false;
 
@@ -248,6 +252,7 @@ function Handler() {
     var a = data.data.action;
     if (a === "fav:toggle") { toggleFav(data.data.item); TVXInteractionPlugin.executeAction("reload:content"); }
     else if (a.indexOf("kb:char:") === 0) { var ch = a.substr(8); kb.value += upper ? ch.toUpperCase() : ch; TVXInteractionPlugin.executeAction("reload:content"); }
+    else if (a === "kb:clear") { kb.value = ""; TVXInteractionPlugin.executeAction("reload:content"); }
     else if (a === "kb:back") { kb.value = kb.value.substr(0, kb.value.length - 1); TVXInteractionPlugin.executeAction("reload:content"); }
     else if (a === "kb:case") { upper = !upper; TVXInteractionPlugin.executeAction("reload:content"); }
     else if (a === "kb:done") {
