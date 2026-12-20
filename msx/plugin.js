@@ -202,44 +202,44 @@ function settings() {
     if (key === "pass" && val) val = "••••••••";
     items.push({ type: "control", layout: "0," + i + ",12,1", color: "msx-glass", icon: "edit",
       label: "{col:msx-white}" + FIELDS[i][1], extensionLabel: "{col:msx-white-soft}" + (val || "toque para digitar"),
-      action: key === "type" ? "interaction:commit" : "content:request:interaction:kb:" + key + "@" + PLUGIN_URL,
-      data: key === "type" ? { action: "cfg:type" } : undefined });
+      action: key === "type" ? "content:request:interaction:type@" + PLUGIN_URL : "content:request:interaction:kb:" + key + "@" + PLUGIN_URL });
   }
-  items.push({ type: "control", layout: "0,5,12,1", color: "msx-white", icon: "check-circle",
-    label: "{col:msx-black}Salvar e testar lista", action: "interaction:commit", data: { action: "cfg:test" } });
-  return { cache: false, transparent: 1, background: BG, underlay: underlay(), type: "pages", headline: "Configurações — sua lista, qualquer provedor",
+  items.push({ type: "control", layout: "4,5,4,1", color: "msx-white", icon: "check-circle",
+    label: "{col:msx-black}SALVAR CONFIGURAÇÕES", action: "interaction:commit", data: { action: "cfg:test" } });
+  return { cache: false, transparent: 1, background: BG, underlay: underlay(), type: "pages", headline: "Configurações",
     pages: [{ items: items }] };
 }
 function keyboard() {
   var items = [];
   var shown = kb.secret ? kb.value.replace(/./g, "\u2022") : kb.value;
+  items.push({ type: "space", layout: "2,1,12,1", color: "msx-glass",
+    headline: "{col:msx-white}" + (shown || "Digite aqui...") });
   function key(ch, x, y, w, label) {
     items.push({ type: "button", layout: x + "," + y + "," + (w || 1) + ",1", color: "msx-glass",
       label: label || ch, action: "interaction:commit", data: { action: "kb:char:" + ch } });
   }
   function row(str, y, off) { for (var i = 0; i < str.length; i++) key(str.charAt(i), off + i, y); }
-  row("1234567890", 0, 0);
-  row("qwertyuiop", 1, 0);
-  row("asdfghjkl", 2, 0); key("-", 9, 2);
-  row("zxcvbnm", 3, 0); key(",", 7, 3); key(".", 8, 3); key("?", 9, 3);
-  var sym = ":@_#&=+";
-  for (var i = 0; i < sym.length; i++) key(sym.charAt(i), i, 4);
-  key("http://", 7, 4, 3, "http://");
-  items.push({ type: "button", layout: "0,5,2,1", color: upper ? "msx-white" : "msx-glass",
-    label: (upper ? "{col:msx-black}" : "") + "ABC/abc", action: "interaction:commit", data: { action: "kb:case" } });
-  items.push({ type: "button", layout: "2,5,4,1", color: "msx-glass", label: "espaço",
-    action: "interaction:commit", data: { action: "kb:char: " } });
-  key("www.", 6, 5, 2, "www."); key(".com", 8, 5, 2, ".com");
-  items.push({ type: "button", layout: "10,0,2,1", color: "msx-glass", label: "Apagar",
+  row("1234567890", 4, 2);
+  row("qwertyuiop", 5, 2);
+  row("asdfghjkl", 6, 2); key("-", 11, 6);
+  row("zxcvbnm", 7, 2); key(".", 9, 7); key(":", 10, 7); key("/", 11, 7);
+  items.push({ type: "button", layout: "12,4,3,1", color: "msx-glass", label: "Apagar",
     action: "interaction:commit", data: { action: "kb:back" } });
-  items.push({ type: "button", layout: "10,1,2,1", color: "msx-glass", label: "Eliminar Tudo",
+  items.push({ type: "button", layout: "12,5,3,1", color: "msx-glass", label: "Eliminar Tudo",
     action: "interaction:commit", data: { action: "kb:clear" } });
-  items.push({ type: "button", layout: "10,3,2,2", color: "msx-white", label: "{col:msx-black}Concluído",
+  items.push({ type: "button", layout: "12,6,3,1", color: "msx-white", label: "{col:msx-black}Concluído",
     action: "interaction:commit", data: { action: "kb:done" } });
-  items.push({ type: "button", layout: "10,5,2,1", color: "msx-glass", label: "Cancelar",
+  items.push({ type: "button", layout: "12,7,3,1", color: "msx-glass", label: "Cancelar",
     action: "content:request:interaction:settings@" + PLUGIN_URL });
-  return { cache: false, transparent: 1, background: BG, underlay: underlay(), type: "pages",
-    headline: "Digitar: " + (shown || ""), pages: [{ items: items }] };
+  items.push({ type: "button", layout: "0,7,2,1", color: upper ? "msx-white" : "msx-glass",
+    label: (upper ? "{col:msx-black}" : "") + "ABC/abc", action: "interaction:commit", data: { action: "kb:case" } });
+  items.push({ type: "button", layout: "0,4,2,1", color: "msx-glass", label: "espaço",
+    action: "interaction:commit", data: { action: "kb:char: " } });
+  key("@", 0, 5); key("_", 1, 5); key("#", 0, 6); key("&", 1, 6);
+  key("www.", 13, 4, 1, "www."); // placeholder removido abaixo
+  items.pop();
+  return { cache: false, compress: true, transparent: 1, background: BG, underlay: underlay(), type: "pages",
+    headline: "Digitar", pages: [{ items: items }] };
 }
 var upper = false;
 
@@ -269,6 +269,11 @@ function Handler() {
     var c = cfg(), parts = dataId.split(":");
     if (dataId === "home") return callback(home());
     if (dataId === "settings") return callback(settings());
+    if (dataId === "type") return callback({ cache: false, transparent: 1, background: BG, underlay: underlay(), type: "pages", headline: "Tipo de lista",
+      pages: [{ items: [
+        { type: "button", layout: "2,2,4,2", color: c.type !== "m3u" ? "msx-white" : "msx-glass", label: (c.type !== "m3u" ? "{col:msx-black}" : "{col:msx-white}") + "XTREAM", action: "interaction:commit", data: { action: "cfg:settype:xtream" } },
+        { type: "button", layout: "6,2,4,2", color: c.type === "m3u" ? "msx-white" : "msx-glass", label: (c.type === "m3u" ? "{col:msx-black}" : "{col:msx-white}") + "M3U", action: "interaction:commit", data: { action: "cfg:settype:m3u" } }
+      ] }] });
     if (dataId === "favorites") return callback(grid("Favoritos", favs()));
     if (dataId === "search") { kb = { field: "__search", value: "", secret: false }; return callback(keyboard()); }
     if (parts[0] === "kb") {
