@@ -2,12 +2,12 @@
 <script src="//msx.benzac.de/js/tvx-plugin.min.js"></script></head>
 <body style="background:#000;color:#fff;font-family:sans-serif"><h1>TSM Player</h1>
 <script>
-var P="https://thainanmontecio.github.io/msx/plugin.html?v=1.0.2";
+var P="https://thainanmontecio.github.io/msx/plugin.html?v=1.0.3";
 var cfg=JSON.parse(localStorage.getItem("tsm")||'{"type":"XTREAM","server":"","user":"","pass":""}');
 var kb={field:"",value:""};
 function save(){localStorage.setItem("tsm",JSON.stringify(cfg))}
 function home(){return{cache:false,type:"pages",headline:"TSM PLAYER",pages:[{items:[
-{type:"button",layout:"0,1,4,2",color:"msx-blue",label:"Minhas Listas",action:"content:request:interaction:settings@"+P},
+{type:"button",layout:"0,1,4,2",color:"msx-blue",label:"TV ao Vivo",action:"content:request:interaction:settings@"+P},
 {type:"button",layout:"4,1,4,2",color:"msx-red",label:"TV ao vivo"},
 {type:"button",layout:"8,1,4,2",color:"msx-yellow",label:"Filmes"},
 {type:"button",layout:"0,3,4,2",color:"msx-gray",label:"Series"},
