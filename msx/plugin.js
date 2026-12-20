@@ -180,12 +180,13 @@ function home() {
   ];
   var items = [];
   for (var i = 0; i < cards.length; i++) {
-    items.push({ type: "default", layout: (i % 3) * 4 + "," + Math.floor(i / 3) * 3 + ",4,3",
+    items.push({ type: "default", layout: (i % 3) * 4 + "," + (1 + Math.floor(i / 3) * 2) + ",4,2",
       color: "msx-glass", icon: cards[i][0], iconSize: "large",
       label: "{col:msx-white}" + cards[i][1],
       action: "content:request:interaction:" + cards[i][2] + "@" + PLUGIN_URL });
   }
   return { cache: false, transparent: 1, background: BG, underlay: underlay(), type: "pages", extension: configured(c) ? "Lista configurada" : "Sem lista — vá em Configurações",
+    overlay: { items: [{ type: "space", layout: "0,0,5,1", image: "https://thainanmontecio.github.io/msx/logo.png", imageFiller: "fit", imageOverlay: 0, color: "transparent" }] },
     pages: [{ items: items }] };
 }
 
