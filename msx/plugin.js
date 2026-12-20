@@ -17,7 +17,7 @@ var kb = { field: null, value: "", secret: false };
 function load(key, def) { try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
 function save(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }
 function cfg() { return load(CFG_KEY, { type: "xtream", host: "", user: "", pass: "", m3u: "" }); }
-var BG = "https://thainanmontecio.github.io/msx/bg.jpg";
+var BG = "https://thainanmontecio.github.io/msx/bg2.jpg";
 function underlay() { return { items: [{ type: "space", layout: "0,0,12,6", image: BG, imageFiller: "cover", imageOverlay: 0, color: "transparent" }] }; }
 function favs() { return load(FAV_KEY, []); }
 function isFav(url) { var f = favs(); for (var i = 0; i < f.length; i++) if (f[i].url === url) return true; return false; }
@@ -122,8 +122,8 @@ function filterKind(all, kind) {
 
 /* ---------- Telas MSX (preto/branco/cinza) ---------- */
 function msg(headline, text, icon) {
-  return { cache: false, transparent: 1, background: BG, underlay: underlay(), type: "pages", headline: headline, pages: [{ items: [
-    { type: "default", layout: "2,1,8,4", color: "msx-glass", icon: icon || "info", iconSize: "large",
+  return { cache: false, transparent: 1, background: BG, type: "pages", headline: headline, pages: [{ items: [
+    { type: "default", layout: "2,1,8,4", color: "msx-glass", icon: icon || "info", iconSize: "medium",
       label: "{col:msx-white}" + headline, titleFooter: "{col:msx-white-soft}" + text, action: "back" }
   ] }] };
 }
@@ -137,7 +137,7 @@ function itemTile(it) {
     : "video:" + it.url;
   return {
     type: "default", layout: "0,0,3,2", color: "msx-glass",
-    image: it.image || undefined, icon: it.image ? undefined : "play-circle-outline", iconSize: "large",
+    image: it.image || undefined, icon: it.image ? undefined : "play-circle-outline", iconSize: "medium",
     label: "{col:msx-white}" + it.name,
     titleFooter: "{col:msx-white-soft}" + (it.category || "") + (fav ? "  {ico:msx-white:favorite}" : ""),
     action: action,
@@ -150,7 +150,7 @@ function grid(headline, items) {
   if (!items.length) return msg(headline, "Nada encontrado aqui.", "search-off");
   var tiles = [], max = 600;
   for (var i = 0; i < items.length && i < max; i++) tiles.push(itemTile(items[i]));
-  return { cache: false, transparent: 1, background: BG, underlay: underlay(), type: "pages", headline: headline, template: { type: "default", layout: "0,0,3,2", color: "msx-glass" }, items: tiles };
+  return { cache: false, transparent: 1, background: BG, type: "pages", headline: headline, template: { type: "default", layout: "0,0,3,2", color: "msx-glass" }, items: tiles };
 }
 function categories(kind, items) {
   var seen = {}, cats = [];
@@ -160,16 +160,16 @@ function categories(kind, items) {
     seen[cat]++;
   }
   cats.sort();
-  var tiles = [{ type: "default", layout: "0,0,3,2", color: "msx-white", icon: "apps", iconSize: "large",
+  var tiles = [{ type: "default", layout: "0,0,3,2", color: "msx-white", icon: "apps", iconSize: "medium",
     label: "{col:msx-black}Todos", titleFooter: "{col:msx-glass}" + items.length + " itens",
     action: "content:request:interaction:list:" + kind + ":*@ " .replace(" ", "") + PLUGIN_URL }];
   for (var j = 0; j < cats.length && j < 300; j++) {
-    tiles.push({ type: "default", layout: "0,0,3,2", color: "msx-glass", icon: "folder", iconSize: "large",
+    tiles.push({ type: "default", layout: "0,0,3,2", color: "msx-glass", icon: "folder", iconSize: "medium",
       label: "{col:msx-white}" + cats[j], titleFooter: "{col:msx-white-soft}" + seen[cats[j]] + " itens",
       action: "content:request:interaction:list:" + kind + ":" + encodeURIComponent(cats[j]) + "@" + PLUGIN_URL });
   }
   var titles = { live: "TV ao vivo", vod: "Filmes", series: "Séries" };
-  return { cache: false, transparent: 1, background: BG, underlay: underlay(), type: "pages", headline: titles[kind], template: { type: "default", layout: "0,0,3,2", color: "msx-glass" }, items: tiles };
+  return { cache: false, transparent: 1, background: BG, type: "pages", headline: titles[kind], template: { type: "default", layout: "0,0,3,2", color: "msx-glass" }, items: tiles };
 }
 function home() {
   var c = cfg();
@@ -181,12 +181,11 @@ function home() {
   var items = [];
   for (var i = 0; i < cards.length; i++) {
     items.push({ type: "default", layout: (i % 3) * 4 + "," + (1 + Math.floor(i / 3) * 2) + ",4,2",
-      color: "msx-glass", icon: cards[i][0], iconSize: "large",
+      color: "msx-glass", icon: cards[i][0], iconSize: "medium",
       label: "{col:msx-white}" + cards[i][1],
       action: "content:request:interaction:" + cards[i][2] + "@" + PLUGIN_URL });
   }
-  return { cache: false, transparent: 1, background: BG, underlay: underlay(), type: "pages", extension: configured(c) ? "Lista configurada" : "Sem lista — vá em Configurações",
-    overlay: { items: [{ type: "space", layout: "0,0,5,1", image: "https://thainanmontecio.github.io/msx/logo.png", imageFiller: "fit", imageOverlay: 0, color: "transparent" }] },
+  return { cache: false, transparent: 1, background: BG, type: "pages", extension: configured(c) ? "Lista configurada" : "Sem lista — vá em Configurações",
     pages: [{ items: items }] };
 }
 
@@ -208,7 +207,7 @@ function settings() {
   }
   items.push({ type: "control", layout: "0,5,12,1", color: "msx-white", icon: "check-circle",
     label: "{col:msx-black}Salvar e testar lista", action: "interaction:commit", data: { action: "cfg:test" } });
-  return { cache: false, transparent: 1, background: BG, underlay: underlay(), type: "pages", headline: "Configurações — sua lista, qualquer provedor",
+  return { cache: false, transparent: 1, background: BG, type: "pages", headline: "Configurações — sua lista, qualquer provedor",
     pages: [{ items: items }] };
 }
 function keyboard() {
@@ -236,7 +235,7 @@ function keyboard() {
     action: "interaction:commit", data: { action: "kb:char: " } });
   items.push({ type: "button", layout: "10,5,2,1", color: "msx-white", label: "{col:msx-black}Salvar",
     action: "interaction:commit", data: { action: "kb:done" } });
-  return { cache: false, transparent: 1, background: BG, underlay: underlay(), type: "pages", headline: "Digitar: " + (shown || ""), pages: [{ items: items }] };
+  return { cache: false, transparent: 1, background: BG, type: "pages", headline: "Digitar: " + (shown || ""), pages: [{ items: items }] };
 }
 var upper = false;
 
