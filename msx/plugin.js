@@ -201,7 +201,8 @@ function settings() {
     if (key === "pass" && val) val = "••••••••";
     items.push({ type: "control", layout: "0," + i + ",12,1", color: "msx-black-soft", icon: "edit",
       label: "{col:msx-white}" + FIELDS[i][1], extensionLabel: "{col:msx-white-soft}" + (val || "toque para digitar"),
-      action: "content:request:interaction:kb:" + key + "@" + PLUGIN_URL });
+      action: key === "type" ? "interaction:commit" : "content:request:interaction:kb:" + key + "@" + PLUGIN_URL,
+      data: key === "type" ? { action: "cfg:type" } : undefined });
   }
   items.push({ type: "control", layout: "0,5,12,1", color: "msx-white", icon: "check-circle",
     label: "{col:msx-black}Salvar e testar lista", action: "interaction:commit", data: { action: "cfg:test" } });
@@ -211,26 +212,26 @@ function settings() {
 function keyboard() {
   var rows = ["1234567890", "qwertyuiop", "asdfghjkl", "zxcvbnm"], items = [];
   var shown = kb.secret ? kb.value.replace(/./g, "•") : kb.value;
-  items.push({ type: "space", layout: "0,0,12,1", headline: "{col:msx-white}" + (shown || "Digite com o controle…") });
+
   for (var r = 0; r < rows.length; r++) {
     for (var i = 0; i < rows[r].length; i++) {
       var ch = rows[r].charAt(i);
-      items.push({ type: "button", layout: i + "," + (r + 1) + ",1,1", color: "msx-black-soft", label: ch,
+      items.push({ type: "button", layout: i + "," + r + ",1,1", color: "msx-black-soft", label: ch,
         action: "interaction:commit", data: { action: "kb:char:" + ch } });
     }
   }
   var specials = [[".", "ponto"], [":", ":"], ["/", "/"], ["-", "-"], ["_", "_"], ["@", "@"], ["?", "?"], ["=", "="], ["&", "&"], ["#", "#"]];
   for (var s = 0; s < specials.length; s++) {
-    items.push({ type: "button", layout: s + ",5,1,1", color: "msx-black-soft", label: specials[s][1] === "ponto" ? "." : specials[s][0],
+    items.push({ type: "button", layout: s + ",4,1,1", color: "msx-black-soft", label: specials[s][1] === "ponto" ? "." : specials[s][0],
       action: "interaction:commit", data: { action: "kb:char:" + specials[s][0] } });
   }
-  items.push({ type: "button", layout: "10,5,2,1", color: "msx-white", label: "{col:msx-black}Apagar",
+  items.push({ type: "button", layout: "10,4,2,1", color: "msx-white", label: "{col:msx-black}Apagar",
     action: "interaction:commit", data: { action: "kb:back" } });
-  items.push({ type: "button", layout: "0,6,6,1", color: "msx-black-soft", label: "Maiúscula / minúscula",
+  items.push({ type: "button", layout: "0,5,6,1", color: "msx-black-soft", label: "Maiúscula / minúscula",
     action: "interaction:commit", data: { action: "kb:case" } });
-  items.push({ type: "button", layout: "6,6,6,1", color: "msx-white", label: "{col:msx-black}Concluir",
+  items.push({ type: "button", layout: "6,5,6,1", color: "msx-white", label: "{col:msx-black}Concluir",
     action: "interaction:commit", data: { action: "kb:done" } });
-  return { cache: false, type: "pages", headline: "Digitar", pages: [{ items: items }] };
+  return { cache: false, type: "pages", headline: "Digitar: " + (shown || ""), pages: [{ items: items }] };
 }
 var upper = false;
 
