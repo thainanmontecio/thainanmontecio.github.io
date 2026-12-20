@@ -17,7 +17,7 @@ var kb = { field: null, value: "", secret: false };
 function load(key, def) { try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
 function save(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }
 function cfg() { return load(CFG_KEY, { type: "xtream", host: "", user: "", pass: "", m3u: "" }); }
-var BG = "https://thainanmontecio.github.io/msx/bg2.jpg";
+var BG = "https://thainanmontecio.github.io/msx/bg3.jpg";
 function underlay() { return { items: [{ type: "space", layout: "0,0,12,6", image: BG, imageFiller: "cover", imageScreenFiller: "cover", imageOverlay: 0, color: "transparent" }] }; }
 function favs() { return load(FAV_KEY, []); }
 function isFav(url) { var f = favs(); for (var i = 0; i < f.length; i++) if (f[i].url === url) return true; return false; }
