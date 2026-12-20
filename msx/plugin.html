@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>TSM Player</title>
+<style>body{margin:0;background:#000;color:#fff;font-family:Arial,sans-serif}header{display:flex;justify-content:space-between;padding:28px 40px}.logo{font-size:42px;font-weight:900;font-style:italic}.logo span{font-weight:400}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:20px 40px}.tile{border:0;border-radius:22px;color:#fff;padding:44px 24px;font-size:32px;font-weight:800;text-align:left;cursor:pointer}.blue{background:#1565c0}.orange{background:#ef6c00}.gold{background:#b8860b}.dark{background:#263238}.row{display:flex;justify-content:space-between;width:92%;margin:14px auto;padding:26px;border:0;border-radius:16px;background:#1c252b;color:#fff;font-size:28px;cursor:pointer}.save{display:block;margin:24px auto;padding:20px 60px;border:0;border-radius:16px;background:#fff;color:#000;font-size:26px;font-weight:900}#kb{position:fixed;left:0;right:0;bottom:0;background:#111;padding:16px;display:none}#display{background:#fff;color:#000;font-size:30px;padding:16px;border-radius:12px;margin-bottom:12px;min-height:38px;word-break:break-all}.keys{display:grid;grid-template-columns:repeat(10,1fr);gap:8px}.key{padding:20px 0;border:0;border-radius:10px;background:#333;color:#fff;font-size:26px;cursor:pointer}.wide{grid-column:span 3}</style></head>
+<body><div id="home"><header><div class="logo">TSM <span>PLAYER</span> —</div><div id="clock"></div></header>
+<div class="tiles">
+<button class="tile blue" onclick="show('settings')">Minhas Listas</button>
+<button class="tile orange">TV ao vivo</button>
+<button class="tile gold">Filmes</button>
+<button class="tile dark">Series</button>
+<button class="tile dark">Favoritos</button>
+<button class="tile dark" onclick="show('settings')">Configurações</button>
+</div></div>
+<div id="settings" style="display:none"><header><div class="logo">TSM <span>PLAYER</span></div><h1>Configurações</h1></header>
+<button class="row" onclick="toggleType()"><span>Tipo de lista</span><span id="type">XTREAM</span></button>
+<button class="row" onclick="edit('server')"><span>Servidor</span><span id="server"></span></button>
+<button class="row" onclick="edit('user')"><span>Usuário</span><span id="user"></span></button>
+<button class="row" onclick="edit('pass')"><span>Senha</span><span id="pass"></span></button>
+<button class="save" onclick="save()">SALVAR CONFIGURAÇÕES</button>
+<button class="save" onclick="show('home')">Voltar</button></div>
+<div id="kb"><div id="display"></div><div class="keys" id="keys"></div></div>
+<script>
+let cfg=JSON.parse(localStorage.getItem('tsm')||'{"type":"XTREAM","server":"","user":"","pass":""}'),field='';
+function render(){document.getElementById('type').textContent=cfg.type;document.getElementById('server').textContent=cfg.server;document.getElementById('user').textContent=cfg.user;document.getElementById('pass').textContent=cfg.pass?'••••••':''}
+function show(id){document.getElementById('home').style.display=id=='home'?'block':'none';document.getElementById('settings').style.display=id=='settings'?'block':'none';render()}
+function toggleType(){cfg.type=cfg.type=='XTREAM'?'M3U':'XTREAM';localStorage.setItem('tsm',JSON.stringify(cfg));render()}
+function edit(f){field=f;document.getElementById('display').textContent=cfg[f];document.getElementById('kb').style.display='block'}
+function save(){localStorage.setItem('tsm',JSON.stringify(cfg));alert('Salvo')}
+let rows='1234567890qwertyuiopasdfghjklçzxcvbnm.:/@-_';
+let keys=document.getElementById('keys');
+rows.split('').forEach(c=>{let b=document.createElement('button');b.className='key';b.textContent=c;b.onclick=()=>{cfg[field]+=c;document.getElementById('display').textContent=cfg[field];render()};keys.appendChild(b)});
+[['Apagar',()=>{cfg[field]=cfg[field].slice(0,-1);document.getElementById('display').textContent=cfg[field];render()}],['Espaço',()=>{cfg[field]+=' ';document.getElementById('display').textContent=cfg[field]}],['Concluído',()=>{document.getElementById('kb').style.display='none';localStorage.setItem('tsm',JSON.stringify(cfg));render()}]].forEach(x=>{let b=document.createElement('button');b.className='key wide';b.textContent=x[0];b.onclick=x[1];keys.appendChild(b)});
+setInterval(()=>document.getElementById('clock').textContent=new Date().toLocaleString('pt-BR'),1000);render();
+</script></body></html>
