@@ -219,7 +219,7 @@ function keyboard() {
       label: label || ch, action: "interaction:commit", data: { action: "kb:char:" + ch } });
   }
   function row(str, y) { for (var i = 0; i < str.length && i < 9; i++) key(str.charAt(i), i, y); }
-  row("123456789", 2); key("0", 8, 2);
+  row("12345678", 2); key("9", 8, 2);
   row("qwertyuio", 3);
   row("asdfghjkl", 4);
   row("zxcvbnm", 5); key(".", 7, 5); key(":", 8, 5);
