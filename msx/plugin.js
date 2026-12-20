@@ -1,4 +1,4 @@
-/* Mano Player - plugin de interação MSX (ES5, compatível com TVs antigas)
+/* TSM Player - plugin de interação MSX (ES5, compatível com TVs antigas)
    Preto, branco e cinza. Aceita qualquer lista M3U/M3U8 ou servidor Xtream Codes.
    Sem restrição de provedor parceiro. Configuração guardada só na TV (localStorage). */
 (function () {
@@ -120,7 +120,7 @@ function filterKind(all, kind) {
 
 /* ---------- Telas MSX (preto/branco/cinza) ---------- */
 function msg(headline, text, icon) {
-  return { cache: false, type: "pages", headline: headline, pages: [{ items: [
+  return { cache: false, background: "https://thainanmontecio.github.io/msx/bg.webp", type: "pages", headline: headline, pages: [{ items: [
     { type: "default", layout: "2,1,8,4", color: "msx-black-soft", icon: icon || "info", iconSize: "large",
       label: "{col:msx-white}" + headline, titleFooter: "{col:msx-white-soft}" + text, action: "back" }
   ] }] };
@@ -148,7 +148,7 @@ function grid(headline, items) {
   if (!items.length) return msg(headline, "Nada encontrado aqui.", "search-off");
   var tiles = [], max = 600;
   for (var i = 0; i < items.length && i < max; i++) tiles.push(itemTile(items[i]));
-  return { cache: false, type: "pages", headline: headline, template: { type: "default", layout: "0,0,3,2", color: "msx-black-soft" }, items: tiles };
+  return { cache: false, background: "https://thainanmontecio.github.io/msx/bg.webp", type: "pages", headline: headline, template: { type: "default", layout: "0,0,3,2", color: "msx-black-soft" }, items: tiles };
 }
 function categories(kind, items) {
   var seen = {}, cats = [];
@@ -167,7 +167,7 @@ function categories(kind, items) {
       action: "content:request:interaction:list:" + kind + ":" + encodeURIComponent(cats[j]) + "@" + PLUGIN_URL });
   }
   var titles = { live: "TV ao vivo", vod: "Filmes", series: "Séries" };
-  return { cache: false, type: "pages", headline: titles[kind], template: { type: "default", layout: "0,0,3,2", color: "msx-black-soft" }, items: tiles };
+  return { cache: false, background: "https://thainanmontecio.github.io/msx/bg.webp", type: "pages", headline: titles[kind], template: { type: "default", layout: "0,0,3,2", color: "msx-black-soft" }, items: tiles };
 }
 function home() {
   var c = cfg();
@@ -183,7 +183,7 @@ function home() {
       label: (i === 0 ? "{col:msx-black}" : "{col:msx-white}") + cards[i][1],
       action: "content:request:interaction:" + cards[i][2] + "@" + PLUGIN_URL });
   }
-  return { cache: false, type: "pages", headline: "{col:msx-white}MANO{col:msx-white-soft} PLAYER",
+  return { cache: false, background: "https://thainanmontecio.github.io/msx/bg.webp", type: "pages", headline: "{col:msx-white}TSM{col:msx-white-soft} PLAYER",
     extension: configured(c) ? "Lista configurada" : "Sem lista — vá em Configurações",
     pages: [{ items: items }] };
 }
@@ -206,7 +206,7 @@ function settings() {
   }
   items.push({ type: "control", layout: "0,5,12,1", color: "msx-white", icon: "check-circle",
     label: "{col:msx-black}Salvar e testar lista", action: "interaction:commit", data: { action: "cfg:test" } });
-  return { cache: false, type: "pages", headline: "Configurações — sua lista, qualquer provedor",
+  return { cache: false, background: "https://thainanmontecio.github.io/msx/bg.webp", type: "pages", headline: "Configurações — sua lista, qualquer provedor",
     pages: [{ items: items }] };
 }
 function keyboard() {
@@ -234,7 +234,7 @@ function keyboard() {
     action: "interaction:commit", data: { action: "kb:char: " } });
   items.push({ type: "button", layout: "10,5,2,1", color: "msx-white", label: "{col:msx-black}Salvar",
     action: "interaction:commit", data: { action: "kb:done" } });
-  return { cache: false, type: "pages", headline: "Digitar: " + (shown || ""), pages: [{ items: items }] };
+  return { cache: false, background: "https://thainanmontecio.github.io/msx/bg.webp", type: "pages", headline: "Digitar: " + (shown || ""), pages: [{ items: items }] };
 }
 var upper = false;
 
@@ -307,7 +307,7 @@ function Handler() {
         callback(grid("Episódios", eps));
       });
     }
-    callback(msg("Mano Player", "Tela não encontrada.", "info"));
+    callback(msg("TSM Player", "Tela não encontrada.", "info"));
   };
 }
 /* Busca: ao concluir o teclado de busca, filtra tudo */
