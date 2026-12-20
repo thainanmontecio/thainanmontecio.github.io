@@ -181,7 +181,7 @@ function home() {
   var items = [];
   for (var i = 0; i < cards.length; i++) {
     items.push({ type: "default", layout: (i % 3) * 4 + "," + (2 + Math.floor(i / 3) * 2) + ",4,2",
-      color: ["msx-blue","msx-orange","msx-yellow","msx-glass","msx-glass","msx-glass"][i], icon: cards[i][0], iconSize: "medium",
+      color: ["msx-blue","msx-red","msx-yellow","msx-glass","msx-glass","msx-glass"][i], icon: cards[i][0], iconSize: "medium",
       label: "{col:msx-white}" + cards[i][1],
       action: "content:request:interaction:" + cards[i][2] + "@" + PLUGIN_URL });
   }
