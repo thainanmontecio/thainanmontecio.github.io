@@ -2,7 +2,7 @@
 <script src="//msx.benzac.de/js/tvx-plugin.min.js"></script></head>
 <body style="background:#000;color:#fff;font-family:sans-serif"><h1>TSM Player</h1>
 <script>
-var P="https://thainanmontecio.github.io/msx/plugin.html?v=1.0.1";
+var P="https://thainanmontecio.github.io/msx/plugin.html?v=1.0.2";
 var cfg=JSON.parse(localStorage.getItem("tsm")||'{"type":"XTREAM","server":"","user":"","pass":""}');
 var kb={field:"",value:""};
 function save(){localStorage.setItem("tsm",JSON.stringify(cfg))}
@@ -42,7 +42,7 @@ if(id==="type")return cb({cache:false,type:"pages",headline:"Tipo de lista",page
 {type:"button",layout:"1,2,5,2",color:"msx-blue",label:"XTREAM",action:"content:request:interaction:settype:XTREAM@"+P},
 {type:"button",layout:"6,2,5,2",color:"msx-red",label:"M3U",action:"content:request:interaction:settype:M3U@"+P}]}]});
 if(id.indexOf("settype:")===0){cfg.type=id.substr(8);save();return cb(settings())}
-if(id.indexOf("kb:")===0){kb.field=id.substr(3);kb.value=cfg[kb.field]||"";return cb(keyboard())}
+if(id.indexOf("kb:")===0){var f=id.substr(3);if(kb.field!==f){kb.field=f;kb.value=cfg[f]||""}return cb(keyboard())}
 cb(home())};}
 TVXPluginTools.onReady(function(){TVXInteractionPlugin.setupHandler(new Handler());TVXInteractionPlugin.init()});
 </script></body></html>
