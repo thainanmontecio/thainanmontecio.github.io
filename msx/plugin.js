@@ -8,7 +8,7 @@
 var PLUGIN_URL = (typeof window !== "undefined" && window.location &&
   /^https?:/.test(window.location.href))
   ? window.location.href.split(/[?#]/)[0]
-  : "https://thainanmontecio.github.io/msx/plugin.html";
+  : "https://thainanmontecio.github.io/msx/plugin.html?v=2";
 var CFG_KEY = "manoplayer_config_v1";
 var FAV_KEY = "manoplayer_favorites_v1";
 var cache = { live: null, vod: null, series: null, all: null };
@@ -17,6 +17,8 @@ var kb = { field: null, value: "", secret: false };
 function load(key, def) { try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
 function save(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }
 function cfg() { return load(CFG_KEY, { type: "xtream", host: "", user: "", pass: "", m3u: "" }); }
+var BG = "https://thainanmontecio.github.io/msx/bg.jpg";
+function underlay() { return { items: [{ type: "space", layout: "0,0,12,6", image: BG, imageFiller: "cover", imageOverlay: 0, color: "transparent" }] }; }
 function favs() { return load(FAV_KEY, []); }
 function isFav(url) { var f = favs(); for (var i = 0; i < f.length; i++) if (f[i].url === url) return true; return false; }
 function toggleFav(item) {
@@ -120,7 +122,7 @@ function filterKind(all, kind) {
 
 /* ---------- Telas MSX (preto/branco/cinza) ---------- */
 function msg(headline, text, icon) {
-  return { cache: false, transparent: 1, background: "https://thainanmontecio.github.io/msx/bg.jpg", type: "pages", headline: headline, pages: [{ items: [
+  return { cache: false, transparent: 1, background: BG, underlay: underlay(), type: "pages", headline: headline, pages: [{ items: [
     { type: "default", layout: "2,1,8,4", color: "msx-glass", icon: icon || "info", iconSize: "large",
       label: "{col:msx-white}" + headline, titleFooter: "{col:msx-white-soft}" + text, action: "back" }
   ] }] };
@@ -148,7 +150,7 @@ function grid(headline, items) {
   if (!items.length) return msg(headline, "Nada encontrado aqui.", "search-off");
   var tiles = [], max = 600;
   for (var i = 0; i < items.length && i < max; i++) tiles.push(itemTile(items[i]));
-  return { cache: false, transparent: 1, background: "https://thainanmontecio.github.io/msx/bg.jpg", type: "pages", headline: headline, template: { type: "default", layout: "0,0,3,2", color: "msx-glass" }, items: tiles };
+  return { cache: false, transparent: 1, background: BG, underlay: underlay(), type: "pages", headline: headline, template: { type: "default", layout: "0,0,3,2", color: "msx-glass" }, items: tiles };
 }
 function categories(kind, items) {
   var seen = {}, cats = [];
@@ -167,7 +169,7 @@ function categories(kind, items) {
       action: "content:request:interaction:list:" + kind + ":" + encodeURIComponent(cats[j]) + "@" + PLUGIN_URL });
   }
   var titles = { live: "TV ao vivo", vod: "Filmes", series: "Séries" };
-  return { cache: false, transparent: 1, background: "https://thainanmontecio.github.io/msx/bg.jpg", type: "pages", headline: titles[kind], template: { type: "default", layout: "0,0,3,2", color: "msx-glass" }, items: tiles };
+  return { cache: false, transparent: 1, background: BG, underlay: underlay(), type: "pages", headline: titles[kind], template: { type: "default", layout: "0,0,3,2", color: "msx-glass" }, items: tiles };
 }
 function home() {
   var c = cfg();
@@ -183,8 +185,7 @@ function home() {
       label: "{col:msx-white}" + cards[i][1],
       action: "content:request:interaction:" + cards[i][2] + "@" + PLUGIN_URL });
   }
-  return { cache: false, transparent: 1, background: "https://thainanmontecio.github.io/msx/bg.jpg", type: "pages", headline: "{col:msx-white}TSM{col:msx-white-soft} PLAYER",
-    extension: configured(c) ? "Lista configurada" : "Sem lista — vá em Configurações",
+  return { cache: false, transparent: 1, background: BG, underlay: underlay(), type: "pages", extension: configured(c) ? "Lista configurada" : "Sem lista — vá em Configurações",
     pages: [{ items: items }] };
 }
 
@@ -206,7 +207,7 @@ function settings() {
   }
   items.push({ type: "control", layout: "0,5,12,1", color: "msx-white", icon: "check-circle",
     label: "{col:msx-black}Salvar e testar lista", action: "interaction:commit", data: { action: "cfg:test" } });
-  return { cache: false, transparent: 1, background: "https://thainanmontecio.github.io/msx/bg.jpg", type: "pages", headline: "Configurações — sua lista, qualquer provedor",
+  return { cache: false, transparent: 1, background: BG, underlay: underlay(), type: "pages", headline: "Configurações — sua lista, qualquer provedor",
     pages: [{ items: items }] };
 }
 function keyboard() {
@@ -234,7 +235,7 @@ function keyboard() {
     action: "interaction:commit", data: { action: "kb:char: " } });
   items.push({ type: "button", layout: "10,5,2,1", color: "msx-white", label: "{col:msx-black}Salvar",
     action: "interaction:commit", data: { action: "kb:done" } });
-  return { cache: false, transparent: 1, background: "https://thainanmontecio.github.io/msx/bg.jpg", type: "pages", headline: "Digitar: " + (shown || ""), pages: [{ items: items }] };
+  return { cache: false, transparent: 1, background: BG, underlay: underlay(), type: "pages", headline: "Digitar: " + (shown || ""), pages: [{ items: items }] };
 }
 var upper = false;
 
