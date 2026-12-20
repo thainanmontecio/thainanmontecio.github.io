@@ -210,26 +210,27 @@ function settings() {
     pages: [{ items: items }] };
 }
 function keyboard() {
-  var rows = ["1234567890", "qwertyuiop", "asdfghjkl", "zxcvbnm"], items = [];
-  var shown = kb.secret ? kb.value.replace(/./g, "•") : kb.value;
-
-  for (var r = 0; r < rows.length; r++) {
-    for (var i = 0; i < rows[r].length; i++) {
-      var ch = rows[r].charAt(i);
-      items.push({ type: "button", layout: i + "," + r + ",1,1", color: "msx-black-soft", label: ch,
-        action: "interaction:commit", data: { action: "kb:char:" + ch } });
-    }
+  var items = [];
+  var shown = kb.secret ? kb.value.replace(/./g, "\u2022") : kb.value;
+  function key(ch, x, y, w, label) {
+    items.push({ type: "button", layout: x + "," + y + "," + (w || 1) + ",1", color: "msx-black-soft",
+      label: label || ch, action: "interaction:commit", data: { action: "kb:char:" + ch } });
   }
-  var specials = [[".", "ponto"], [":", ":"], ["/", "/"], ["-", "-"], ["_", "_"], ["@", "@"], ["?", "?"], ["=", "="], ["&", "&"], ["#", "#"]];
-  for (var s = 0; s < specials.length; s++) {
-    items.push({ type: "button", layout: s + ",4,1,1", color: "msx-black-soft", label: specials[s][1] === "ponto" ? "." : specials[s][0],
-      action: "interaction:commit", data: { action: "kb:char:" + specials[s][0] } });
-  }
-  items.push({ type: "button", layout: "10,4,2,1", color: "msx-white", label: "{col:msx-black}Apagar",
+  function row(str, y, off) { for (var i = 0; i < str.length; i++) key(str.charAt(i), off + i, y); }
+  row("1234567890", 0, 0);
+  items.push({ type: "button", layout: "10,0,2,1", color: "msx-white", label: "{col:msx-black}Apagar",
     action: "interaction:commit", data: { action: "kb:back" } });
-  items.push({ type: "button", layout: "0,5,6,1", color: "msx-black-soft", label: "Maiúscula / minúscula",
-    action: "interaction:commit", data: { action: "kb:case" } });
-  items.push({ type: "button", layout: "6,5,6,1", color: "msx-white", label: "{col:msx-black}Concluir",
+  row("qwertyuiop", 1, 0); key(".", 10, 1); key(",", 11, 1);
+  row("asdfghjkl", 2, 1); key(":", 10, 2); key("/", 11, 2);
+  items.push({ type: "button", layout: "0,3,2,1", color: upper ? "msx-white" : "msx-black-soft",
+    label: (upper ? "{col:msx-black}" : "") + "ABC/abc", action: "interaction:commit", data: { action: "kb:case" } });
+  row("zxcvbnm", 3, 2); key("-", 9, 3); key("_", 10, 3); key("@", 11, 3);
+  var sym = "?=&#%+";
+  for (var i = 0; i < sym.length; i++) key(sym.charAt(i), i, 4);
+  key("http://", 6, 4, 3, "http://"); key(".com", 9, 4, 3, ".com");
+  items.push({ type: "button", layout: "2,5,8,1", color: "msx-black-soft", label: "espaço",
+    action: "interaction:commit", data: { action: "kb:char: " } });
+  items.push({ type: "button", layout: "10,5,2,1", color: "msx-white", label: "{col:msx-black}Concluir",
     action: "interaction:commit", data: { action: "kb:done" } });
   return { cache: false, type: "pages", headline: "Digitar: " + (shown || ""), pages: [{ items: items }] };
 }
