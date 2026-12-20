@@ -212,33 +212,33 @@ function settings() {
 function keyboard() {
   var items = [];
   var shown = kb.secret ? kb.value.replace(/./g, "\u2022") : kb.value;
-  items.push({ type: "space", layout: "2,1,12,1", color: "msx-glass",
+  items.push({ type: "space", layout: "1,1,10,1", color: "msx-glass",
     headline: "{col:msx-white}" + (shown || "Digite aqui...") });
   function key(ch, x, y, w, label) {
     items.push({ type: "button", layout: x + "," + y + "," + (w || 1) + ",1", color: "msx-glass",
       label: label || ch, action: "interaction:commit", data: { action: "kb:char:" + ch } });
   }
   function row(str, y, off) { for (var i = 0; i < str.length; i++) key(str.charAt(i), off + i, y); }
-  row("1234567890", 4, 2);
-  row("qwertyuiop", 5, 2);
-  row("asdfghjkl", 6, 2); key("-", 11, 6);
-  row("zxcvbnm", 7, 2); key(".", 9, 7); key(":", 10, 7); key("/", 11, 7);
-  items.push({ type: "button", layout: "12,4,3,1", color: "msx-glass", label: "Apagar",
+  row("1234567890", 2, 1);
+  row("qwertyuiop", 3, 1);
+  row("asdfghjkl", 4, 1); key("-", 10, 4);
+  row("zxcvbnm", 5, 1); key(".", 8, 5); key(":", 9, 5); key("/", 10, 5);
+  items.push({ type: "button", layout: "11,2,1,1", color: "msx-glass", label: "Apagar",
     action: "interaction:commit", data: { action: "kb:back" } });
-  items.push({ type: "button", layout: "12,5,3,1", color: "msx-glass", label: "Eliminar Tudo",
+  items.push({ type: "button", layout: "11,3,1,1", color: "msx-glass", label: "Eliminar Tudo",
     action: "interaction:commit", data: { action: "kb:clear" } });
-  items.push({ type: "button", layout: "12,6,3,1", color: "msx-white", label: "{col:msx-black}Concluído",
+  items.push({ type: "button", layout: "11,4,1,1", color: "msx-white", label: "{col:msx-black}Concluído",
     action: "interaction:commit", data: { action: "kb:done" } });
-  items.push({ type: "button", layout: "12,7,3,1", color: "msx-glass", label: "Cancelar",
+  items.push({ type: "button", layout: "11,5,1,1", color: "msx-glass", label: "Cancelar",
     action: "content:request:interaction:settings@" + PLUGIN_URL });
-  items.push({ type: "button", layout: "0,7,2,1", color: upper ? "msx-white" : "msx-glass",
+  items.push({ type: "button", layout: "0,5,1,1", color: upper ? "msx-white" : "msx-glass",
     label: (upper ? "{col:msx-black}" : "") + "ABC/abc", action: "interaction:commit", data: { action: "kb:case" } });
-  items.push({ type: "button", layout: "0,4,2,1", color: "msx-glass", label: "espaço",
+  items.push({ type: "button", layout: "0,2,1,1", color: "msx-glass", label: "espaço",
     action: "interaction:commit", data: { action: "kb:char: " } });
-  key("@", 0, 5); key("_", 1, 5); key("#", 0, 6); key("&", 1, 6);
+  key("@", 0, 3); key("_", 0, 4);
   key("www.", 13, 4, 1, "www."); // placeholder removido abaixo
   items.pop();
-  return { cache: false, compress: true, transparent: 1, background: BG, underlay: underlay(), type: "pages",
+  return { cache: false, transparent: 1, background: BG, underlay: underlay(), type: "pages",
     headline: "Digitar", pages: [{ items: items }] };
 }
 var upper = false;
