@@ -121,7 +121,7 @@ function filterKind(all, kind) {
 /* ---------- Telas MSX (preto/branco/cinza) ---------- */
 function msg(headline, text, icon) {
   return { cache: false, transparent: 1, background: "https://thainanmontecio.github.io/msx/bg.jpg", type: "pages", headline: headline, pages: [{ items: [
-    { type: "default", layout: "2,1,8,4", color: "msx-black-soft", icon: icon || "info", iconSize: "large",
+    { type: "default", layout: "2,1,8,4", color: "msx-glass", icon: icon || "info", iconSize: "large",
       label: "{col:msx-white}" + headline, titleFooter: "{col:msx-white-soft}" + text, action: "back" }
   ] }] };
 }
@@ -134,7 +134,7 @@ function itemTile(it) {
     ? "content:request:interaction:episodes:" + it.seriesId + "@" + PLUGIN_URL
     : "video:" + it.url;
   return {
-    type: "default", layout: "0,0,3,2", color: "msx-black-soft",
+    type: "default", layout: "0,0,3,2", color: "msx-glass",
     image: it.image || undefined, icon: it.image ? undefined : "play-circle-outline", iconSize: "large",
     label: "{col:msx-white}" + it.name,
     titleFooter: "{col:msx-white-soft}" + (it.category || "") + (fav ? "  {ico:msx-white:favorite}" : ""),
@@ -148,7 +148,7 @@ function grid(headline, items) {
   if (!items.length) return msg(headline, "Nada encontrado aqui.", "search-off");
   var tiles = [], max = 600;
   for (var i = 0; i < items.length && i < max; i++) tiles.push(itemTile(items[i]));
-  return { cache: false, transparent: 1, background: "https://thainanmontecio.github.io/msx/bg.jpg", type: "pages", headline: headline, template: { type: "default", layout: "0,0,3,2", color: "msx-black-soft" }, items: tiles };
+  return { cache: false, transparent: 1, background: "https://thainanmontecio.github.io/msx/bg.jpg", type: "pages", headline: headline, template: { type: "default", layout: "0,0,3,2", color: "msx-glass" }, items: tiles };
 }
 function categories(kind, items) {
   var seen = {}, cats = [];
@@ -159,15 +159,15 @@ function categories(kind, items) {
   }
   cats.sort();
   var tiles = [{ type: "default", layout: "0,0,3,2", color: "msx-white", icon: "apps", iconSize: "large",
-    label: "{col:msx-black}Todos", titleFooter: "{col:msx-black-soft}" + items.length + " itens",
+    label: "{col:msx-black}Todos", titleFooter: "{col:msx-glass}" + items.length + " itens",
     action: "content:request:interaction:list:" + kind + ":*@ " .replace(" ", "") + PLUGIN_URL }];
   for (var j = 0; j < cats.length && j < 300; j++) {
-    tiles.push({ type: "default", layout: "0,0,3,2", color: "msx-black-soft", icon: "folder", iconSize: "large",
+    tiles.push({ type: "default", layout: "0,0,3,2", color: "msx-glass", icon: "folder", iconSize: "large",
       label: "{col:msx-white}" + cats[j], titleFooter: "{col:msx-white-soft}" + seen[cats[j]] + " itens",
       action: "content:request:interaction:list:" + kind + ":" + encodeURIComponent(cats[j]) + "@" + PLUGIN_URL });
   }
   var titles = { live: "TV ao vivo", vod: "Filmes", series: "Séries" };
-  return { cache: false, transparent: 1, background: "https://thainanmontecio.github.io/msx/bg.jpg", type: "pages", headline: titles[kind], template: { type: "default", layout: "0,0,3,2", color: "msx-black-soft" }, items: tiles };
+  return { cache: false, transparent: 1, background: "https://thainanmontecio.github.io/msx/bg.jpg", type: "pages", headline: titles[kind], template: { type: "default", layout: "0,0,3,2", color: "msx-glass" }, items: tiles };
 }
 function home() {
   var c = cfg();
@@ -179,7 +179,7 @@ function home() {
   var items = [];
   for (var i = 0; i < cards.length; i++) {
     items.push({ type: "default", layout: (i % 3) * 4 + "," + Math.floor(i / 3) * 3 + ",4,3",
-      color: "msx-black-soft", icon: cards[i][0], iconSize: "large",
+      color: "msx-glass", icon: cards[i][0], iconSize: "large",
       label: "{col:msx-white}" + cards[i][1],
       action: "content:request:interaction:" + cards[i][2] + "@" + PLUGIN_URL });
   }
@@ -199,7 +199,7 @@ function settings() {
   for (var i = 0; i < FIELDS.length; i++) {
     var key = FIELDS[i][0], val = c[key] || "";
     if (key === "pass" && val) val = "••••••••";
-    items.push({ type: "control", layout: "0," + i + ",12,1", color: "msx-black-soft", icon: "edit",
+    items.push({ type: "control", layout: "0," + i + ",12,1", color: "msx-glass", icon: "edit",
       label: "{col:msx-white}" + FIELDS[i][1], extensionLabel: "{col:msx-white-soft}" + (val || "toque para digitar"),
       action: key === "type" ? "interaction:commit" : "content:request:interaction:kb:" + key + "@" + PLUGIN_URL,
       data: key === "type" ? { action: "cfg:type" } : undefined });
@@ -213,7 +213,7 @@ function keyboard() {
   var items = [];
   var shown = kb.secret ? kb.value.replace(/./g, "\u2022") : kb.value;
   function key(ch, x, y, w, label) {
-    items.push({ type: "button", layout: x + "," + y + "," + (w || 1) + ",1", color: "msx-black-soft",
+    items.push({ type: "button", layout: x + "," + y + "," + (w || 1) + ",1", color: "msx-glass",
       label: label || ch, action: "interaction:commit", data: { action: "kb:char:" + ch } });
   }
   function row(str, y, off) { for (var i = 0; i < str.length; i++) key(str.charAt(i), off + i, y); }
@@ -222,15 +222,15 @@ function keyboard() {
     action: "interaction:commit", data: { action: "kb:back" } });
   row("qwertyuiop", 1, 0); key(".", 10, 1); key(",", 11, 1);
   row("asdfghjkl", 2, 1); key(":", 10, 2); key("/", 11, 2);
-  items.push({ type: "button", layout: "0,3,2,1", color: upper ? "msx-white" : "msx-black-soft",
+  items.push({ type: "button", layout: "0,3,2,1", color: upper ? "msx-white" : "msx-glass",
     label: (upper ? "{col:msx-black}" : "") + "ABC/abc", action: "interaction:commit", data: { action: "kb:case" } });
   row("zxcvbnm", 3, 2); key("-", 9, 3); key("_", 10, 3); key("@", 11, 3);
   var sym = "?=&#%+";
   for (var i = 0; i < sym.length; i++) key(sym.charAt(i), i, 4);
   key("http://", 6, 4, 3, "http://"); key(".com", 9, 4, 3, ".com");
-  items.push({ type: "button", layout: "0,5,2,1", color: "msx-black-soft", label: "Voltar",
+  items.push({ type: "button", layout: "0,5,2,1", color: "msx-glass", label: "Voltar",
     action: "content:request:interaction:settings@" + PLUGIN_URL });
-  items.push({ type: "button", layout: "2,5,8,1", color: "msx-black-soft", label: "espaço",
+  items.push({ type: "button", layout: "2,5,8,1", color: "msx-glass", label: "espaço",
     action: "interaction:commit", data: { action: "kb:char: " } });
   items.push({ type: "button", layout: "10,5,2,1", color: "msx-white", label: "{col:msx-black}Salvar",
     action: "interaction:commit", data: { action: "kb:done" } });
