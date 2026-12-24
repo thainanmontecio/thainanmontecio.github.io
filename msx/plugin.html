@@ -2,17 +2,17 @@
 <script src="//msx.benzac.de/js/tvx-plugin.min.js"></script></head>
 <body style="background:#000;color:#fff;font-family:sans-serif"><h1>TSM Player</h1>
 <script>
-var P="https://thainanmontecio.github.io/msx/plugin.html?v=1.0.4";
+var P="https://thainanmontecio.github.io/msx/plugin.html?v=1.0.5";
 var cfg=JSON.parse(localStorage.getItem("tsm")||'{"type":"XTREAM","server":"","user":"","pass":""}');
 var kb={field:"",value:""};
 function save(){localStorage.setItem("tsm",JSON.stringify(cfg))}
 function home(){return{cache:false,type:"pages",headline:"TSM PLAYER",pages:[{items:[
-{type:"button",layout:"0,1,4,2",color:"msx-blue",label:"TV ao Vivo",action:"content:request:interaction:settings@"+P},
-{type:"button",layout:"4,1,4,2",color:"msx-orange",label:"Filmes"},
-{type:"button",layout:"8,1,4,2",color:"msx-yellow",label:"Series"},
-{type:"button",layout:"0,3,4,2",color:"msx-gray",label:"Favoritos"},
-{type:"button",layout:"4,3,4,2",color:"msx-gray",label:"Playlist"},
-{type:"button",layout:"8,3,4,2",color:"msx-gray",label:"Configurações",action:"content:request:interaction:settings@"+P}
+{type:"button",layout:"0,1,4,2",color:"msx-blue",label:"TV ao Vivo",image:"https://thainanmontecio.github.io/msx/tile-tv.webp",action:"content:request:interaction:settings@"+P},
+{type:"button",layout:"4,1,4,2",color:"msx-orange",label:"Filmes",image:"https://thainanmontecio.github.io/msx/tile-filmes.webp"},
+{type:"button",layout:"8,1,4,2",color:"msx-yellow",label:"Series",image:"https://thainanmontecio.github.io/msx/tile-series.webp"},
+{type:"button",layout:"0,3,4,2",color:"msx-gray",label:"Favoritos",image:"https://thainanmontecio.github.io/msx/tile-fav.webp"},
+{type:"button",layout:"4,3,4,2",color:"msx-gray",label:"Playlist",image:"https://thainanmontecio.github.io/msx/tile-playlist.webp"},
+{type:"button",layout:"8,3,4,2",color:"msx-gray",label:"Configurações",image:"https://thainanmontecio.github.io/msx/tile-config.webp",action:"content:request:interaction:settings@"+P}
 ]}]}}
 function settings(){return{cache:false,type:"pages",headline:"Configurações",pages:[{items:[
 {type:"button",layout:"1,0,10,1",color:"msx-gray",label:"Tipo de lista        "+cfg.type,action:"content:request:interaction:type@"+P},
